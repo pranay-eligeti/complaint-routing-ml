@@ -1,0 +1,127 @@
+{
+  "models": {
+    "majority": {
+      "macro_f1": 0.03549192608623273,
+      "macro_f1_low": 0.034885311271924895,
+      "macro_f1_high": 0.03613702659048721,
+      "validation_macro_f1": 0.03856272916849693,
+      "accuracy": 0.24255336753268245,
+      "calibration_error": 0.04140719197895146,
+      "temperature": 1.0164898912033609,
+      "threshold": 1.01,
+      "coverage": 0.0,
+      "answered_accuracy": 0.0,
+      "f1_by_class": {
+        "Checking or savings account": 0.0,
+        "Credit card": 0.0,
+        "Credit reporting or other personal consumer reports": 0.0,
+        "Debt collection": 0.39041118694856003,
+        "Debt or credit management": 0.0,
+        "Money transfer, virtual currency, or money service": 0.0,
+        "Mortgage": 0.0,
+        "Payday loan, title loan, personal loan, or advance loan": 0.0,
+        "Prepaid card": 0.0,
+        "Student loan": 0.0,
+        "Vehicle loan or lease": 0.0
+      },
+      "parameters": {
+        "kind": "most common class"
+      }
+    },
+    "bag_network": {
+      "macro_f1": 0.7118646662233149,
+      "macro_f1_low": 0.7027109054818006,
+      "macro_f1_high": 0.7206488159575367,
+      "validation_macro_f1": 0.699832417129061,
+      "accuracy": 0.7930663577693199,
+      "calibration_error": 0.024477265687665842,
+      "temperature": 1.5054076037319195,
+      "threshold": 0.8559073805809021,
+      "coverage": 0.4715786860830713,
+      "answered_accuracy": 0.9455215369769278,
+      "f1_by_class": {
+        "Checking or savings account": 0.7814387699066447,
+        "Credit card": 0.804745319982586,
+        "Credit reporting or other personal consumer reports": 0.617439120188531,
+        "Debt collection": 0.8705029909849187,
+        "Debt or credit management": 0.4563380281690141,
+        "Money transfer, virtual currency, or money service": 0.6543392504930966,
+        "Mortgage": 0.912176724137931,
+        "Payday loan, title loan, personal loan, or advance loan": 0.6030534351145038,
+        "Prepaid card": 0.4523809523809524,
+        "Student loan": 0.8818807339449541,
+        "Vehicle loan or lease": 0.7962160031533307
+      },
+      "parameters": {
+        "epochs": 6,
+        "vocabulary": 27321,
+        "training_minutes": 1.2
+      }
+    },
+    "tfidf_logistic": {
+      "macro_f1": 0.7480653523085823,
+      "macro_f1_low": 0.7392722196194921,
+      "macro_f1_high": 0.7566311005840672,
+      "validation_macro_f1": 0.7427079740905953,
+      "accuracy": 0.8197914942909151,
+      "calibration_error": 0.038041363134745945,
+      "temperature": 0.8502724129455443,
+      "threshold": 0.9061987996101379,
+      "coverage": 0.5234568922720503,
+      "answered_accuracy": 0.9456255433494033,
+      "f1_by_class": {
+        "Checking or savings account": 0.8040774338352193,
+        "Credit card": 0.843204043511702,
+        "Credit reporting or other personal consumer reports": 0.6426701570680629,
+        "Debt collection": 0.8845614035087719,
+        "Debt or credit management": 0.4986449864498645,
+        "Money transfer, virtual currency, or money service": 0.6956918167312515,
+        "Mortgage": 0.9342560553633218,
+        "Payday loan, title loan, personal loan, or advance loan": 0.6688281611857342,
+        "Prepaid card": 0.4916387959866221,
+        "Student loan": 0.9157894736842105,
+        "Vehicle loan or lease": 0.8493565480696442
+      },
+      "parameters": {
+        "alpha": 1e-05,
+        "class_weight": "balanced",
+        "solver": "sgd",
+        "hashed_features": 131072
+      }
+    }
+  },
+  "chosen": {
+    "name": "tfidf_logistic",
+    "macro_f1": 0.7480653523085823,
+    "macro_f1_low": 0.7392722196194921,
+    "macro_f1_high": 0.7566311005840672,
+    "answered_accuracy": 0.9456255433494033,
+    "coverage": 0.5234568922720503,
+    "threshold": 0.9061987996101379
+  },
+  "mcnemar_against_chosen": {
+    "bag_network": {
+      "only_first_right": 1592,
+      "only_second_right": 946,
+      "p_value": 1.57608275736896e-37
+    },
+    "majority": {
+      "only_first_right": 14774,
+      "only_second_right": 821,
+      "p_value": 0.0
+    }
+  },
+  "near_copy_check": {
+    "test_rows_nearly_identical_to_a_training_row": 333,
+    "share": 0.013776270064537481,
+    "chosen_macro_f1_without_them": 0.7403232204864344
+  },
+  "drift_train_to_test": {
+    "product_mix_psi": 0.014016068893351174,
+    "median_words": {
+      "train": 183.0,
+      "validation": 195.0,
+      "test": 199.0
+    }
+  }
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "complaints"
+version = "0.1.0"
+description = "Route consumer complaints to a product team, and say when it is not sure"
+requires-python = ">=3.11"
+dependencies = ["scikit-learn>=1.10", "pandas>=2.2", "pyarrow", "scipy", "statsmodels", "matplotlib",
+                "mlflow>=3.0", "fastapi", "uvicorn", "pydantic>=2"]
+
+[project.optional-dependencies]
+deep = ["torch>=2.6", "transformers>=4.50"]
+dev = ["pytest>=8", "ruff>=0.6", "httpx"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -1,0 +1,13 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+# Complaint text is never committed, nor anything trained on it
+data/raw/
+data/processed/
+mlruns/
+mlflow.db
+mlartifacts/
+models/
+.env
+logs/
