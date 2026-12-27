@@ -63,7 +63,7 @@ On the author's laptop the service answered in about 20 ms after the first reque
 - The limits in `gate.json` were set just below the first results, so they catch regressions. They
   are not a business requirement.
 - The data is US consumer finance, in English, over about seven months.
-- The CI workflow has not run yet and the Docker image has not been built.
+- The Docker image has not been built. CI tests the code on tiny made-up inputs; it does not train the models.
 
 More: [data card](docs/data_card.md), [model card](docs/model_card.md),
 [exploratory analysis](docs/eda.md).
